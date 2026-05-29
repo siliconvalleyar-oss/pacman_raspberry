@@ -1,7 +1,7 @@
-PAC-MAN — Raspberry Pi Zero 2W + GMT130 v1.0 (ST7789 240x240)
-==============================================================
+#PAC-MAN — Raspberry Pi Zero 2W + GMT130 v1.0 (ST7789 240x240)
+#==============================================================
 
-CONEXIÓN DE PINES
+#CONEXIÓN DE PINES
 -----------------
 GMT130  →  RPi Zero 2W (header 40 pines)
 
@@ -13,72 +13,72 @@ DC      →  Pin 22  (GPIO 25)
 RST     →  Pin 18  (GPIO 24)
 BL      →  Pin 16  (GPIO 23)
 
-BUZZER (opcional):
+#BUZZER (opcional):
 +  →  Pin 32  (GPIO 12)
 -  →  GND
 
-NOTA: El módulo GMT130 v1.0 no expone CS. El CS está conectado
-internamente a GND (siempre activo). El driver spidev maneja
-esto correctamente.
+#NOTA: El módulo GMT130 v1.0 no expone CS. El CS está conectado
+#internamente a GND (siempre activo). El driver spidev maneja
+#esto correctamente.
 
 
-PREPARACIÓN DEL SISTEMA (una sola vez)
+#PREPARACIÓN DEL SISTEMA (una sola vez)
 ---------------------------------------
 
-1) Habilitar SPI en el sistema:
+#1) Habilitar SPI en el sistema:
 
    sudo nano /boot/firmware/config.txt
    # (en RPi OS anterior a Bookworm: /boot/config.txt)
 
-   Agregar o descomentar:
+#   Agregar o descomentar:
      dtparam=spi=on
 
-   Guardar y reiniciar:
+#   Guardar y reiniciar:
      sudo reboot
 
-2) Verificar que SPI está disponible:
+#2) Verificar que SPI está disponible:
 
    ls /dev/spidev0.0
    # Debe aparecer /dev/spidev0.0
 
-3) (Opcional) Agregar usuario al grupo spi y gpio para no usar sudo:
+#3) (Opcional) Agregar usuario al grupo spi y gpio para no usar sudo:
 
    sudo usermod -aG spi,gpio $USER
-   # Luego cerrar sesión y volver a entrar
+#   # Luego cerrar sesión y volver a entrar
 
 
-COMPILAR Y EJECUTAR
---------------------
+#COMPILAR Y EJECUTAR
+#--------------------
 
    make
    sudo ./pacman
 
-   # Si hay error de SPI:
+#   # Si hay error de SPI:
    make check
 
 
-DIAGNÓSTICO DE PROBLEMAS
--------------------------
+#DIAGNÓSTICO DE PROBLEMAS
+#-------------------------
 
-"open /dev/spidev0.0: No such file or directory"
-  → SPI no está habilitado. Ver paso 1 de preparación.
+#"open /dev/spidev0.0: No such file or directory"
+#  → SPI no está habilitado. Ver paso 1 de preparación.
 
-"open /dev/gpiochip0: Permission denied"
-  → Ejecutar con sudo, o agregar usuario al grupo gpio.
+#"open /dev/gpiochip0: Permission denied"
+#  → Ejecutar con sudo, o agregar usuario al grupo gpio.
 
-Pantalla en blanco / no enciende:
-  → Verificar conexión física (VCC=3.3V, no 5V)
-  → Verificar que BL esté conectado (backlight)
-  → El script enciende BL después de init_display()
+#Pantalla en blanco / no enciende:
+#  → Verificar conexión física (VCC=3.3V, no 5V)
+#  → Verificar que BL esté conectado (backlight)
+#  → El script enciende BL después de init_display()
 
-No hay sonido:
-  → El buzzer debe ser PASIVO (no activo)
-  → Conectar entre GPIO 12 (Pin 32) y GND
-  → Agregar resistencia de 100Ω en serie para limitar corriente
+#No hay sonido:
+#  → El buzzer debe ser PASIVO (no activo)
+#  → Conectar entre GPIO 12 (Pin 32) y GND
+#  → Agregar resistencia de 100Ω en serie para limitar corriente
 
 
-ESTRUCTURA DE ARCHIVOS
------------------------
+#ESTRUCTURA DE ARCHIVOS
+#-----------------------
 
 main.cpp         — Hardware: GPIO (gpiochip), SPI (spidev), init display
 HardwareProfile.h — Configuración de pines y constantes
@@ -89,8 +89,8 @@ fonts.h          — Fuente 5x7 bitmap
 Makefile         — Build
 
 
-DIFERENCIAS CON LA VERSIÓN PIC32MX795
----------------------------------------
+#DIFERENCIAS CON LA VERSIÓN PIC32MX795
+#---------------------------------------
 
 PIC32                    →  Raspberry Pi Zero 2W
 -----------                 ------------------
